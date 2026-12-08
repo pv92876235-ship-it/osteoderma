@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="pt-pt">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Clínica OsteoDerma | Estética e Ortopedia</title>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;600;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --verde-militar: #1A3B28;
+            --dourado: #C8A153;
+            --dourado-claro: #E5C37A;
+            --branco: #FFFFFF;
+            --cinza-claro: #F8F9FA;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        
+        body {
+            font-family: 'Montserrat', sans-serif;
+            background-color: var(--cinza-claro);
+            color: var(--verde-militar);
+            overflow-x: hidden;
+        }
+
+        @keyframes fadeUp {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Cabeçalho */
+        header {
+            position: fixed;
+            width: 100%;
+            top: 0;
+            left: 0;
+            padding: 15px 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid rgba(0,0,0,0.05);
+            z-index: 1000;
+        }
+
+        .logo-img { height: 60px; width: auto; }
+        .contacto-info { font-size: 0.85rem; font-weight: 600; color: var(--verde-militar); text-align: right; }
+        .contacto-info a { color: var(--dourado); text-decoration: none; margin-left: 15px; }
+
+        /* Secção Hero */
+        .modern-hero {
+            display: flex;
+            min-height: 100vh;
+            padding-top: 90px; 
+        }
+
+        .hero-text {
+            flex: 1;
+            background-color: var(--verde-militar);
+            color: var(--branco);
+            padding: 8% 8%;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            animation: fadeUp 1s ease-out;
+        }
+
+        .tag {
+            color: var(--dourado);
+            text-transform: uppercase;
+            letter-spacing: 3px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            margin-bottom: 20px;
+        }
+
+        .hero-text h1 {
+            font-size: clamp(2.2rem, 4vw, 3.5rem);
+            font-weight: 300;
+            line-height: 1.2;
+            margin-bottom: 30px;
+        }
+        .hero-text h1 strong { font-weight: 800; color: var(--dourado); display: block; }
+        .hero-text p { font-size: 1.1rem; line-height: 1.8; color: rgba(255, 255, 255, 0.8); margin-bottom: 40px; max-width: 500px; }
+
+        .btn-group { display: flex; gap: 15px; flex-wrap: wrap; }
+        .btn-modern {
+            background-color: var(--dourado); color: var(--verde-militar);
+            padding: 18px 30px; font-size: 0.95rem; font-weight: 800; text-transform: uppercase;
+            letter-spacing: 1px; text-decoration: none; border-radius: 4px; transition: all 0.4s ease;
+            box-shadow: 0 10px 30px rgba(200, 161, 83, 0.2); text-align: center;
+        }
+        .btn-modern:hover { background-color: var(--dourado-claro); transform: translateY(-3px); box-shadow: 0 15px 35px rgba(200, 161, 83, 0.4); }
+        .btn-outline {
+            background-color: transparent; color: var(--dourado); border: 2px solid var(--dourado);
+            padding: 18px 30px; font-size: 0.95rem; font-weight: 800; text-transform: uppercase;
+            letter-spacing: 1px; text-decoration: none; border-radius: 4px; transition: all 0.4s ease; text-align: center;
+        }
+        .btn-outline:hover { background-color: var(--dourado); color: var(--verde-militar); transform: translateY(-3px); }
+
+        /* VÍDEO DO TOPO */
+        .hero-video-container {
+            flex: 1;
+            position: relative;
+            overflow: hidden;
+            background-color: #000; 
+        }
+
+        .hero-video {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover; 
+        }
+
+        /* Secção: Estrutura da Clínica (Galeria) */
+        .estrutura-section {
+            padding: 80px 5%;
+            background-color: var(--branco);
+            text-align: center;
+        }
+
+        .estrutura-section h2 {
+            font-size: 2.2rem; color: var(--verde-militar); margin-bottom: 15px; font-weight: 800;
+        }
+        .estrutura-section p { color: #555; margin-bottom: 40px; font-size: 1.1rem; max-width: 700px; margin-left: auto; margin-right: auto; }
+
+        .media-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .media-grid img, .media-grid video {
+            width: 100%;
+            height: 350px;
+            object-fit: cover;
+            border-radius: 8px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+        }
+
+        /* Secção do Mapa */
+        .map-section { padding: 80px 5%; background-color: var(--cinza-claro); text-align: center; }
+        .map-section h2 { font-size: 2.2rem; color: var(--verde-militar); margin-bottom: 15px; font-weight: 800; }
+        .map-container { max-width: 1000px; margin: 0 auto; border-radius: 10px; overflow: hidden; box-shadow: 0 10px 30px rgba(0,0,0,0.1); }
+        .map-container iframe { width: 100%; height: 450px; border: 0; display: block; }
+
+        @media (max-width: 992px) {
+            .modern-hero { flex-direction: column; }
+            .hero-video-container { min-height: 50vh; order: -1; }
+            .media-grid { grid-template-columns: 1fr; }
+            .btn-group { flex-direction: column; width: 100%; }
+            .btn-modern, .btn-outline { width: 100%; }
+            .contacto-info span { display: none; }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <img src="logo.png" alt="Logo Clínica OsteoDerma" class="logo-img">
+        <div class="contacto-info">
+            <span>Rua Joaquim Nabuco, 3200 - Olaria</span>
+            <a href="https://wa.me/5569993542943" target="_blank">📞 (69) 99354-2943</a>
+        </div>
+    </header>
+
+    <section class="modern-hero">
+        <div class="hero-text">
+            <div class="tag">Saúde Integrada</div>
+            <h1>Referência em <br><strong>Ortopedia & Estética</strong></h1>
+            <p>O equilíbrio perfeito entre a funcionalidade do seu corpo e a renovação da sua autoestima. Tecnologia, ciência e um cuidado que olha para si por inteiro.</p>
+            
+            <div class="btn-group">
+                <a href="https://wa.me/5569993542943" class="btn-modern" target="_blank">Agendar Avaliação</a>
+                <a href="https://maps.google.com/?q=Rua+Joaquim+Nabuco,+3200+-+Olaria,+Porto+Velho+-+RO" class="btn-outline" target="_blank">📍 Como Chegar</a>
+            </div>
+        </div>
+        
+        <div class="hero-video-container">
+            <video autoplay muted loop playsinline class="hero-video">
+                <source src="video-apresentacao.mov">
+            </video>
+        </div>
+    </section>
+
+    <section class="estrutura-section">
+        <h2>Conheça o nosso espaço</h2>
+        <p>Um ambiente moderno, acolhedor e projetado para o seu bem-estar. Desde o momento em que chega à nossa receção até ao seu atendimento personalizado.</p>
+        
+        <div class="media-grid">
+            <img src="recepcao.png" alt="Receção Clínica OsteoDerma">
+            <img src="consultorio.png" alt="Consultório Clínica OsteoDerma">
+            
+            <video autoplay muted loop playsinline>
+                <source src="CLINICA BG.mov">
+            </video>
+        </div>
+    </section>
+
+    <section class="map-section" id="localizacao">
+        <h2>Localização Privilegiada</h2>
+        <div class="map-container">
+            <iframe src="https://maps.google.com/maps?q=Rua%20Joaquim%20Nabuco,%203200%20-%20Olaria,%20Porto%20Velho%20-%20RO&t=&z=16&ie=UTF8&iwloc=&output=embed" allowfullscreen="" loading="lazy"></iframe>
+        </div>
+    </section>
+
+</body>
+</html>
